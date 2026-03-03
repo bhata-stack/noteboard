@@ -11,7 +11,7 @@ export class Subtask {
     id: string
     title: string;
     description: string = "";
-    status: string = "initialized"
+    completed: boolean = false;
     createdTime: Date;
     modifiedTime: Date;
 
