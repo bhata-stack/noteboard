@@ -1,12 +1,18 @@
-import { useState } from "react"
 import "./App.css"
 import TaskList from "./components/TaskList";
+import Settings from "./components/Settings";
 
 function App() {
 
   return (
-    <div className="container-md">
-        <h1 className="text-center p-3">Noteboard</h1>
+    <div className="container">
+        <div className="text-center m-4">
+            <div className="row align-items-center justify-content-between">
+                <div className="col"></div>
+                <h1 className="col-9">Noteboard</h1>
+                <div className="col"><Settings /></div>
+            </div>
+        </div>
         <hr></hr>
         <div>
             <TaskList />
