@@ -1,10 +1,20 @@
-import type { Task } from "../features/Task";
+import { useState } from "react";
+import { Subtask, type Task } from "../features/Task";
+import SubtaskCard from "./Subtasks/SubtaskCard";
+import SubtaskEdit from "./Subtasks/SubtaskEdit";
+import AddSubtask from "./Subtasks/AddSubtask";
+import SubtaskForm from "./Subtasks/SubtaskForm";
 
 interface TaskCardProps {
     task: Task;
 }
 
-function TaskCard({task}: TaskCardProps) {
+function TaskCard({task: initialTask}: TaskCardProps) {
+
+    const [task, setTask] = useState(initialTask)
+    const [editSubtask, setEditSubtask] = useState<Subtask | undefined>(undefined);
+    const [addSubtask, setAddSubtask] = useState(false);
+
     // Adjust card background for task status
     let background = "text-white bg-secondary";
     switch (task.status) {
@@ -22,33 +32,94 @@ function TaskCard({task}: TaskCardProps) {
             break
     };
 
+    const cancelSubtaskEdit = () => {
+        setEditSubtask(undefined);
+        setAddSubtask(false);
+    };
+
+    const handleSubtaskChange = (newSubtask: Subtask) => {
+        let updatedTask: Task
+        if (!task.subtasks) {
+            updatedTask = {...task, subtasks: [newSubtask]};
+        } else {
+            const newSubtasks = task.subtasks.map((st) => {
+                return st.id === newSubtask.id ? newSubtask : st
+            });
+            updatedTask = {...task, subtasks: newSubtasks};
+        }
+        setTask(updatedTask);
+        setEditSubtask(undefined);
+    }
+
+    const handleNewSubtask = (newSubtask: Subtask) => {
+        let updatedTask: Task;
+        setTask((t) => {
+            if (!t.subtasks) {
+                updatedTask = {...t, subtasks: [newSubtask]};
+            } else {
+                updatedTask = {...t, subtasks: t.subtasks.concat(newSubtask)}
+            };
+            return updatedTask;
+        });
+        setEditSubtask(undefined);
+        setAddSubtask(false);
+    };
+
+    const handleSubtaskEditClick = (newSubtask: Subtask) => {
+        setEditSubtask(newSubtask);
+        setAddSubtask(false);
+    }
+
+    const handleAddClick = () => {
+        setAddSubtask(true);
+    }
+
     return (
-        <div className="col">
-            <div className={`card h-100 ${background}`}>
-                <div className="card-header">
-                    <h4 className="card-title">{task.title}</h4>
-                </div>
-                <div className="card-body">
-                    <p className="card-subtitle mb-2 text-muted">{task.status}</p>
-                    {task.description && <p className="card-text">{task.description}</p>}
-                    {task.subtasks && (
-                        <ul className="list-group">
-                            {/* TODO: Replace this part with subtask component*/}
-                            {task.subtasks.map((subtask) => (
-                                <li key={subtask.id} className="list-group-item">
-                                    <input type="checkbox"></input>
-                                    <span>{subtask.title}</span>
-                                </li>
-                            ))}
-                        </ul>
+      <div className="col-3">
+        <div className={`card h-100 ${background}`}>
+          <div className="card-header">
+            <h4 className="card-title">{task.title}</h4>
+          </div>
+          <div className="card-body">
+            <p className="card-subtitle mb-2 text-muted">{task.status}</p>
+            {task.description && (
+              <p className="card-text">{task.description}</p>
+            )}
+            {task.subtasks && (
+              <ul className="list-group r-2">
+                {task.subtasks.map((subtask) => (
+                  <li key={subtask.id} className="list-group-item">
+                    {editSubtask && subtask.id === editSubtask.id ? (
+                      <SubtaskEdit
+                        subtask={subtask}
+                        onSave={handleSubtaskChange}
+                        onCancel={cancelSubtaskEdit}
+                      />
+                    ) : (
+                      <SubtaskCard
+                        subtask={subtask}
+                        onChange={handleSubtaskChange}
+                        onEdit={handleSubtaskEditClick}
+                      />
                     )}
-                </div>
-                <div className="card-bottom px-3">
-                    <p>Last modified: {task.modifiedTime.toLocaleTimeString()}</p>
-                </div>
-            </div>
+                  </li>
+                ))}
+                {addSubtask ? (
+                    <li className="list-group-item">
+                        <SubtaskForm onSave={handleNewSubtask} onCancel={cancelSubtaskEdit} />
+                    </li>
+                ) : (
+                    <AddSubtask onClick={handleAddClick}/>
+                )}
+              </ul>
+            )}
+          </div>
+          <div className="card-bottom px-3">
+            <p><em>Last modified: {task.modifiedTime.toLocaleTimeString()}</em></p>
+          </div>
         </div>
-    )
+      </div>
+    );
 };
 
 export default TaskCard;

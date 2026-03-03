@@ -9,7 +9,7 @@ function TaskList() {
     const [tasks, setTasks] = useState(initializeTasksFromArgs(MOCK_TASKS));
 
     return (
-        <div className="row row-cols-auto gy-3">
+        <div className="row gy-3">
             {tasks.map((task) => (
                 <TaskCard task={task} />
             ))}

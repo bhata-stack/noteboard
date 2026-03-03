@@ -1,0 +1,73 @@
+import { useState, type ChangeEvent, type SyntheticEvent } from "react";
+import { Subtask } from "../../features/Task";
+
+interface SubtaskEditProps {
+    subtask: Subtask;
+    onCancel: () => void;
+    onSave: (subtask: Subtask) => void;
+}
+
+function SubtaskEdit({subtask: initialSubtask, onCancel, onSave}: SubtaskEditProps) {
+    const [subtask, setSubtask] = useState<Subtask>(initialSubtask);
+
+    const handleSave = (event: SyntheticEvent) => {
+        event.preventDefault();
+        onSave(subtask);
+    }
+
+    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const {name, value} = event.target;
+
+        setSubtask((st) => {
+            return {...st, [name]: value}
+        });
+    };
+
+    const handleCancel = (event: SyntheticEvent) => {
+        event.preventDefault();
+        onCancel();
+    }
+
+    return (
+      <form onSubmit={handleSave}>
+        <div className="align-items-center text-center justify-content-start">
+          <div className="row">
+            <input
+              className="form-control mb-1"
+              type="text"
+              name="title"
+              placeholder="Title"
+              value={subtask.title}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="row">
+            <input
+              className="form-control"
+              type="text"
+              name="description"
+              placeholder="Enter a description"
+              value={subtask.description}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="row justify-content-center w-100">
+            <div className="col-5 my-1">
+              <button className="btn btn-outline-dark">
+                <i className="bi bi-pencil-square"></i>
+                Save
+              </button>
+            </div>
+            <div className="col-5 my-1">
+              <button className="btn btn-outline-dark" onClick={handleCancel}>
+                <i className="bi bi-x"></i>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    );
+}
+
+export default SubtaskEdit;
