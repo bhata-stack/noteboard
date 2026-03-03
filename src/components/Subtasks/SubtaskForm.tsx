@@ -1,5 +1,5 @@
+import { useState, type ChangeEvent, type SyntheticEvent } from "react";
 import { Subtask } from "../../features/Task";
-import SubtaskEdit from "./SubtaskEdit";
 
 interface SubtaskFormProps {
     onCancel: () => void;
@@ -7,12 +7,66 @@ interface SubtaskFormProps {
 }
 
 function SubtaskForm({onCancel, onSave}: SubtaskFormProps) {
-    const emptySubtask = new Subtask({title: "", description: ""})
+    const [subtask, setSubtask] = useState<Subtask>(new Subtask({title: "", description: ""}));
+
+    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const {name, value} = event.target;
+
+        setSubtask((st) => {
+            return {...st, [name]: value}
+        });
+    };
+
+    const handleCancel = (event: SyntheticEvent) => {
+        event.preventDefault();
+        onCancel();
+    };
+
+    const handleSave = (event: SyntheticEvent) => {
+        event.preventDefault();
+        onSave(subtask);
+    };
+
     return (
-        <>
-            <SubtaskEdit subtask={emptySubtask} onCancel={onCancel} onSave={onSave}></SubtaskEdit>
-        </>
-    )
+      <form onSubmit={handleSave}>
+        <div className="container align-items-center text-center justify-content-start">
+          <div className="row">
+            <input
+              className="form-control mb-1"
+              type="text"
+              name="title"
+              placeholder="Title"
+              value={subtask.title}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="row">
+            <input
+              className="form-control"
+              type="text"
+              name="description"
+              placeholder="Enter a description"
+              value={subtask.description}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="row justify-content-center mt-1 g-1">
+            <div className="col my-1">
+              <button className="btn btn-outline-success">
+                <i className="bi bi-pencil-square p-1"></i>
+                Save
+              </button>
+            </div>
+            <div className="col my-1">
+              <button className="btn btn-outline-dark" onClick={handleCancel}>
+                <i className="bi bi-x p-1"></i>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    );
 }
 
 
