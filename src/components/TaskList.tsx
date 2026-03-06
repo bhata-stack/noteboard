@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { initializeTasksFromArgs } from "../features/ImportTasks";
+import { initializeTasksFromArgs } from "../features/TasksAPI";
 
 import MOCK_TASKS from "../data/tasks.json"
 import TaskCard from "./Tasks/TaskCard";
