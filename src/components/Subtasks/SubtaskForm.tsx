@@ -6,10 +6,12 @@ interface SubtaskFormProps {
     onSave: (subtask: Subtask) => void;
 }
 
+type Change = ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLTextAreaElement>;
+
 function SubtaskForm({onCancel, onSave}: SubtaskFormProps) {
     const [subtask, setSubtask] = useState<Subtask>(new Subtask({title: "", description: ""}));
 
-    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (event: Change) => {
         const {name, value} = event.target;
 
         setSubtask((st) => {
@@ -41,9 +43,8 @@ function SubtaskForm({onCancel, onSave}: SubtaskFormProps) {
             />
           </div>
           <div className="row">
-            <input
+            <textarea
               className="form-control"
-              type="text"
               name="description"
               placeholder="Enter a description"
               value={subtask.description}

@@ -8,7 +8,7 @@ export interface TaskArgs extends SubtaskArgs {
 };
 
 export class Subtask {
-    id: string
+    id: number
     title: string;
     description: string = "";
     completed: boolean = false;
@@ -16,7 +16,7 @@ export class Subtask {
     modifiedTime: Date;
 
     constructor({title, description}: SubtaskArgs) {
-        this.id = Math.random().toString(36);
+        this.id = Math.floor(Math.random() * 100000)
         this.title = title;
         this.description = description || "";
         this.createdTime = new Date(Date.now());
@@ -25,7 +25,7 @@ export class Subtask {
 };
 
 export class Task extends Subtask {
-    status: "initialized" | "in progress" | "blocked" | "completed" = "initialized";
+    status: "Initialized" | "In Progress" | "Blocked" | "Completed" = "Initialized";
     subtasks?: Subtask[];
 
     constructor({title, description, subtasks}: TaskArgs) {

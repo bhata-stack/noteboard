@@ -45,7 +45,7 @@ function SubtaskCard({ subtask: initialSubtask, onChange, onEdit }: SubtaskCardP
             </div>
             <div className="col-2 px-1">
                 <button
-                className="btn btn-sm btn-outline-dark"
+                className="btn btn-sm btn-outline-primary"
                 onClick={() => handleEditClick(subtask)}>
                     <i className="bi bi-pencil-square"></i>
                 </button>

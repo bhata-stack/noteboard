@@ -5,7 +5,7 @@ import Settings from "./components/Settings";
 function App() {
 
   return (
-    <div className="container-fluid">
+    <div className="container-fluid mb-5 px-4">
         <div className="text-center m-4">
             <div className="row align-items-center justify-content-between">
                 <div className="col"></div>
