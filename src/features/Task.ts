@@ -38,3 +38,35 @@ export class Task extends Subtask {
         };
     };
 };
+
+export function subtaskFromJSON(data: Subtask): Subtask {
+    const subtask = new Subtask({"title": ""});
+    subtask.title = data.title;
+    subtask.id = data.id;
+    subtask.completed = data.completed;
+    subtask.createdTime = new Date(data.createdTime);
+    subtask.modifiedTime = new Date(data.modifiedTime);
+    if (data.description) {
+        subtask.description = data.description;
+    }
+    return subtask;
+};
+
+export function taskFromJSON(data: Task): Task {
+    const task = new Task({"title": ""});
+    task.title = data.title;
+    task.id = data.id;
+    task.completed = data.completed;
+    task.status = data.status;
+    task.createdTime = new Date(data.createdTime);
+    task.modifiedTime = new Date(data.modifiedTime);
+    if (data.description) {
+        task.description = data.description;
+    };
+    if (data.subtasks) {
+        task.subtasks = data.subtasks.map(
+            (subtask) => subtaskFromJSON(subtask)
+        );
+    };
+    return task;
+}

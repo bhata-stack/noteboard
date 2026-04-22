@@ -1,15 +1,17 @@
 import { useState } from "react"
-import { initializeTasksFromArgs } from "../features/TasksAPI";
 
-import MOCK_TASKS from "../data/tasks.json"
 import TaskCard from "./Tasks/TaskCard";
 import AddTask from "./Tasks/AddTask";
 import { Task } from "../features/Task";
 import TaskForm from "./Tasks/TaskForm";
 
+interface TaskListProps {
+    initialTasks: Task[]
+    propagateTasks: (tasks: Task[]) => void;
+}
 
-function TaskList() {
-    const [tasks, setTasks] = useState(initializeTasksFromArgs(MOCK_TASKS));
+function TaskList({initialTasks, propagateTasks}: TaskListProps) {
+    const [tasks, setTasks] = useState(initialTasks);
     const [addTask, setAddTask] = useState(false);
 
     const handleAddClick = () => {
@@ -24,6 +26,7 @@ function TaskList() {
             });
             return updatedTasks;
         });
+        propagateTasks(tasks);
     };
 
     const saveTask = (task: Task) => {
@@ -32,6 +35,7 @@ function TaskList() {
                 return t.id === task.id ? task : t;
             });
         });
+        propagateTasks(tasks);
     };
 
     const saveNewTask = (task: Task) => {
@@ -39,6 +43,7 @@ function TaskList() {
             return ts.concat(task);
         });
         setAddTask(false);
+        propagateTasks(tasks);
     };
 
     const cancelNewTask = () => {
